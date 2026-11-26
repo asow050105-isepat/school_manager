@@ -4,10 +4,21 @@ from django.shortcuts import render
 from django.http import HttpResponse
  
 def home(request):
-    return HttpResponse("Bienvenue dans School Manager")
+    html = """
+    <h1>Bienvenue dans School Manager</h1>
+    <ul>
+        <li><a href="/students/">Liste des étudiants</a></li>
+        <li><a href="/students/1/">Détail de l'étudiant 1</a></li>
+        <li><a href="/teachers/">Liste des enseignants</a></li>
+    </ul>
+    """
+    return HttpResponse(html)
 
 def student_list(request):
     return HttpResponse("Liste des étudiants")
 
 def student_detail(request, id):
     return HttpResponse(f"Détail de l'étudiant {id}")
+
+def teacher_list(request):
+    return HttpResponse("Liste des enseignants")
