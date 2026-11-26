@@ -40,3 +40,5 @@ python manage.py runserver
 | `/teachers/` | Liste des enseignants |
 | `/courses/` | Liste des cours |
 | `/about/` | Présentation de l'école |
+
+# Abou Sow
