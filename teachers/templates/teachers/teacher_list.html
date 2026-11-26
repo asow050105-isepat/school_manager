@@ -8,11 +8,11 @@
     <table>
         <tr><th>Prénom</th><th>Nom</th><th>Matière</th></tr>
         {% for teacher in teachers %}
-        <tr>
-            <td>{{ teacher.first_name }}</td>
-            <td>{{ teacher.last_name|upper }}</td>
-            <td>{{ teacher.subject }}</td>
-        </tr>
+            <tr>
+                <td>{{ teacher.first_name }}</td>
+                <td>{{ teacher.last_name|upper }}</td>
+                <td>{{ teacher.subject }}</td>
+            </tr>
         {% endfor %}
     </table>
 {% endblock %}

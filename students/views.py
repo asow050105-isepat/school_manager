@@ -1,36 +1,23 @@
-from django.http import HttpResponse, Http404
+from django.http import Http404
 from django.shortcuts import render
-# Create your views here.
 
-# Données temporaires : elles viendront de la base de données plus tard
+# Données temporaires : elles viendront de la base de données à l'étape 8
 STUDENTS = [
     {"id": 1, "first_name": "Awa", "last_name": "Diop",
-    "classe": "L1", "active": True},
+     "classe": "L1", "active": True},
     {"id": 2, "first_name": "Moussa", "last_name": "Fall",
-    "classe": "L2", "active": True},
+     "classe": "L2", "active": True},
     {"id": 3, "first_name": "Fatou", "last_name": "Ndiaye",
-    "classe": "L1", "active": False},
+     "classe": "L1", "active": False},
     {"id": 4, "first_name": "Ibrahima", "last_name": "Sow",
-    "classe": "L3", "active": True},
+     "classe": "L3", "active": True},
 ]
 
-TEACHERS = [
-    {"first_name": "Mamadou", "last_name": "Ba", "subject": "Mathématiques"},
-    {"first_name": "Aïssatou", "last_name": "Sy", "subject": "Informatique"},
-    {"first_name": "Cheikh", "last_name": "Diallo", "subject": "Anglais"},
-]
-
-
-def home(request):
-    context = {
-        "school_name": "Lycée d'Excellence de Dakar",
-        "nb_classes": 12,
-    }
-    return render(request, "students/home.html", context)
 
 def student_list(request):
     context = {"students": STUDENTS}
     return render(request, "students/student_list.html", context)
+
 
 def student_detail(request, id):
     for student in STUDENTS:
@@ -39,16 +26,6 @@ def student_detail(request, id):
             return render(request, "students/student_detail.html", context)
     raise Http404("Étudiant introuvable")
 
-def teacher_list(request):
-    context = {"teachers": TEACHERS}
-    return render(request, "students/teachers.html", context)
-
-def course_list(request):
-    return HttpResponse("Liste des cours")
-
-
-def about(request):
-    return render(request, "students/about.html")
 
 def students_by_class(request, classe):
     selection = []
